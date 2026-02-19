@@ -1,9 +1,38 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import type { MDXComponents } from 'mdx/types';
+import type { MDXComponents } from 'mdx/types'
+import defaultComponents from 'fumadocs-ui/mdx'
+import { Callout } from 'fumadocs-ui/components/callout'
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion'
+import { Card, Cards } from 'fumadocs-ui/components/card'
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Step, Steps } from 'fumadocs-ui/components/steps'
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
+import { File, Folder, Files } from 'fumadocs-ui/components/files'
+import { InlineTOC } from 'fumadocs-ui/components/inline-toc'
 
-export function getMDXComponents(components?: MDXComponents): MDXComponents {
+
+
+
+export function getMDXComponents(components: MDXComponents = {}): MDXComponents {
   return {
-    ...defaultMdxComponents,
+    ...defaultComponents,
+    Callout,
+    InlineTOC,
+    Accordion,
+    Accordions,
+    Card,
+    Cards,
+    Tab,
+    Tabs,
+    Step,
+    File,
+    Folder,
+    Files,
+    Steps,
+    img: (props) => {
+      if (!props.src) return null
+      return <ImageZoom {...props} />
+    },
+
     ...components,
-  };
+  }
 }
