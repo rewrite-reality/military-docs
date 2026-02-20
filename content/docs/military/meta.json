@@ -2,5 +2,17 @@
     "title": "Общевоеннка",
     "root": true,
     "description": "Учебные материалы и методички",
-    "icon": "Shield"
+    "icon": "Shield",
+    "pages": [
+        "---Введение---",
+        "index",
+        "---Общевоенная подготовка---",
+        "ustav",
+        "stroy",
+        "upmv",
+        "vpp",
+        "pharmacy",
+        "---Огневая подготовка---",
+        "gun"
+    ]
 }

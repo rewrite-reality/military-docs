@@ -1,0 +1,13 @@
+{
+    "title": "Оружие",
+    "pages": [
+        "---Введение---",
+        "index",
+        "main",
+        "---Ссылки---",
+        "search",
+        "components",
+        "layouts",
+        "lecture"
+    ]
+}
