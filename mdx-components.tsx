@@ -29,7 +29,7 @@ export function getMDXComponents(components: MDXComponents = {}): MDXComponents 
     Files,
     Steps,
     img: (props) => {
-      if (!props.src) return null
+      if (typeof props.src === 'string' && props.src.trim() === '') return null
       return <ImageZoom {...props} />
     },
 
