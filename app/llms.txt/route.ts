@@ -2,7 +2,7 @@ import { source } from '@/lib/source';
 
 export const revalidate = false;
 
-export async function GET() {
+async function staticGET() {
   const lines: string[] = [];
   lines.push('# Documentation');
   lines.push('');
@@ -11,3 +11,5 @@ export async function GET() {
   }
   return new Response(lines.join('\n'));
 }
+
+export const GET = staticGET;

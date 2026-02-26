@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 export const revalidate = false;
 
-export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/docs/[[...slug]]'>) {
+async function staticGET(_req: Request, { params }: RouteContext<'/llms.mdx/docs/[[...slug]]'>) {
   const { slug } = await params;
   const page = source.getPage(slug);
   if (!page) notFound();
@@ -14,6 +14,8 @@ export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/doc
     },
   });
 }
+
+export const GET = staticGET;
 
 export function generateStaticParams() {
   return source.generateParams();
