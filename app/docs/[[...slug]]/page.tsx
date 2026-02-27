@@ -39,7 +39,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  const params = await source.generateParams();
+  const hasRoot = params.some((param) => param.slug.length === 0);
+
+  return hasRoot ? params : [{ slug: [] }, ...params];
 }
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
