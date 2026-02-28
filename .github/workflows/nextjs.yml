@@ -67,10 +67,21 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Resolve deployment URLs
+        id: deployment-urls
+        run: |
+          if [ -f public/CNAME ]; then
+            CUSTOM_DOMAIN=$(head -n 1 public/CNAME | tr -d '\r\n')
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${CUSTOM_DOMAIN}" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build with Next.js
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.deployment-urls.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.deployment-urls.outputs.site_url }}
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Disable Jekyll
         run: touch out/.nojekyll
